@@ -23,16 +23,20 @@ RUN git clone --depth 1 \
 
 WORKDIR /opt/REINVENT4
 
-# Install REINVENT4 with CUDA 12.6 dependencies
+# Install REINVENT4 and SciPy
 RUN python -m pip install --no-cache-dir . \
-    --extra-index-url https://download.pytorch.org/whl/cu126
+        --extra-index-url https://download.pytorch.org/whl/cu126 && \
+    python -m pip install --no-cache-dir scipy
 
-# Verify installation
-RUN python -c "import torch, rdkit; \
+# Validate dependencies and CLI
+RUN python -m pip check && \
+    python -c "import torch, rdkit, scipy; \
 print('PyTorch:', torch.__version__); \
 print('CUDA:', torch.version.cuda); \
-print('RDKit:', rdkit.__version__)" && \
+print('RDKit:', rdkit.__version__); \
+print('SciPy:', scipy.__version__)" && \
     reinvent --help > /dev/null
+
 
 ENTRYPOINT ["reinvent"]
 CMD ["--help"]
