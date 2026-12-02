@@ -64,8 +64,8 @@ jobs:
 
           # Layer cache lives in Docker Hub, so it survives between runs.
           # The first run after this change seeds it; later runs reuse unchanged layers.
-          cache-from: type=registry,ref=tuftsttsrt/rserver:buildcache
-          cache-to: type=registry,ref=tuftsttsrt/rserver:buildcache,mode=max,ignore-error=true
+          cache-from: type=registry,ref=tuftsttsrt/reinvent4:buildcache
+          cache-to: type=registry,ref=tuftsttsrt/reinvent4:buildcache,mode=max,ignore-error=true
 
           secrets: |
             GPAT=${{ secrets.GPAT }}
